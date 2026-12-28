@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: yodabot-postgres
+    environment:
+      POSTGRES_DB: yodabot
+      POSTGRES_USER: yodabot
+      POSTGRES_PASSWORD: yodabot
+    ports:
+      # 5432/6379 are taken by other local projects on this machine
+      - "127.0.0.1:5445:5432"
+    volumes:
+      - yodabot-pgdata:/var/lib/postgresql/data
+      # Creates the extra test database on first boot
+      - ./docker/postgres/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yodabot -d yodabot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: yodabot-redis
+    ports:
+      - "127.0.0.1:6381:6379"
+    volumes:
+      - yodabot-redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  yodabot-pgdata:
+  yodabot-redisdata:
