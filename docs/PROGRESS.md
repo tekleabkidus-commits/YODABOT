@@ -220,3 +220,8 @@ each batch ends with green tests, a batch report, and a stop for user review.
   typed email and password.
 - Tests: **465 passed**, including ten that had been failing because they described
   older behaviour (bilingual replies, welcome in Settings, old copy).
+
+### 2026-12-29 — Replies no longer lost to dropped Telegram connections
+- `HttpTelegramClient` retries failed DNS, connect and TLS handshakes (cURL 6, 7, 35) up to three
+  times, over IPv4. From Laravel Cloud, 8 of 80 IPv6 handshakes were reset; IPv4 had none in 40.
+  Timeouts and mid-request drops are not retried, because Telegram may have delivered those.
