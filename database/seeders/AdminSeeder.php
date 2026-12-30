@@ -18,7 +18,7 @@ class AdminSeeder extends Seeder
         Admin::query()->firstOrCreate(
             ['email' => env('SEED_ADMIN_EMAIL') ?: 'admin@yodabot.local'],
             [
-                'name' => 'Yoda Bot Admin',
+                'name' => 'YodBot Admin',
                 // Override via SEED_ADMIN_PASSWORD before seeding any shared environment.
                 'password' => env('SEED_ADMIN_PASSWORD') ?: 'password',
                 'role' => AdminRole::Owner,

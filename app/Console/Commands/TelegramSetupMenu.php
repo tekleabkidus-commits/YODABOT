@@ -27,8 +27,8 @@ final class TelegramSetupMenu extends Command
         }
 
         $commands = [
-            ['command' => 'start', 'description' => 'Start or restart Yoda Bot'],
-            ['command' => 'menu', 'description' => 'Show the main Yoda Bot menu'],
+            ['command' => 'start', 'description' => 'Start or restart YodBot'],
+            ['command' => 'menu', 'description' => 'Show the main YodBot menu'],
             ['command' => 'sport', 'description' => 'Open Sport'],
             ['command' => 'casino', 'description' => 'Open Casino'],
             ['command' => 'referral', 'description' => 'Referral link and rewards'],
@@ -36,7 +36,7 @@ final class TelegramSetupMenu extends Command
             ['command' => 'withdraw', 'description' => 'Redeem referral rewards'],
             ['command' => 'history', 'description' => 'View reward withdrawals'],
             ['command' => 'support', 'description' => 'Contact support'],
-            ['command' => 'help', 'description' => 'How to use Yoda Bot'],
+            ['command' => 'help', 'description' => 'How to use YodBot'],
         ];
 
         $result = $client->setMyCommands($commands);

@@ -32,7 +32,7 @@ it('creates a new user and sends the welcome as the /start reply', function () {
 
     expect($sent)->toHaveCount(1)
         ->and($sent[0]['params']['text'])->toContain('Sara')
-        ->and($sent[0]['params']['text'])->toContain('Yoda Bot');
+        ->and($sent[0]['params']['text'])->toContain('YodBot');
 });
 
 it('fires UserJoined for new users only', function () {

@@ -161,7 +161,7 @@ class BotMessages extends Page
             'first_name' => 'Abel',
             'referral_link' => 'https://t.me/example_bot?start=ref_123',
             'reward_amount' => '2',
-            'brand' => 'Yoda Bot',
+            'brand' => 'YodBot',
             'referrals' => '12',
             'qualified' => '10',
             'balance' => '20.00',

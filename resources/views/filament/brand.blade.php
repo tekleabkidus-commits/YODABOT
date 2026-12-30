@@ -1,1 +1,1 @@
-<span class="kb-brand"><i>Y</i>Yoda Bot</span>
+<span class="kb-brand"><i>Y</i>YodBot</span>

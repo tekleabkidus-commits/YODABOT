@@ -117,7 +117,7 @@ class BroadcastWizard
                     TextInput::make('tf_odds_draw')->label('Odds: draw')->live(onBlur: true),
                     TextInput::make('tf_odds_away')->label('Odds: away')->live(onBlur: true),
                 ]),
-                TextInput::make('tf_cta')->label('Last line')->placeholder('Bet now: your Yoda Bot website link')->live(onBlur: true)->columnSpanFull(),
+                TextInput::make('tf_cta')->label('Last line')->placeholder('Bet now: your YodBot website link')->live(onBlur: true)->columnSpanFull(),
             ]),
             TextInput::make('poll_question_en')->label('Question')->maxLength(300)->visible($isPoll)->required($isPoll)->live(onBlur: true),
             Repeater::make('poll_options')

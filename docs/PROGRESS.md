@@ -1,4 +1,4 @@
-# Yoda Bot — Progress Log
+# YodBot — Progress Log
 
 Spec: `docs/YODABOT-SPEC.md` (Spec v2, authoritative). Process: 4 batches per spec §15;
 each batch ends with green tests, a batch report, and a stop for user review.

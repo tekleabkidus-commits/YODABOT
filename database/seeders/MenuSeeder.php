@@ -8,7 +8,7 @@ use App\Models\MenuItem;
 use Illuminate\Database\Seeder;
 
 /**
- * Starter main menu (Yoda Bot branding). Non-clobbering: seeds only when no
+ * Starter main menu (YodBot branding). Non-clobbering: seeds only when no
  * menu items exist, so marketer-edited menus are never touched by re-seeding.
  * Website buttons are added in the panel once the site address is known.
  */
@@ -23,8 +23,8 @@ class MenuSeeder extends Seeder
         $about = MenuItem::query()->create(['action_type' => 'reply', 'position' => 0]);
         $about->translations()->create([
             'lang' => 'en',
-            'label' => 'ℹ️ About Yoda Bot',
-            'reply_text' => 'Welcome to Yoda Bot! Use this bot for information, updates and support.',
+            'label' => 'ℹ️ About YodBot',
+            'reply_text' => 'Welcome to YodBot! Use this bot for information, updates and support.',
         ]);
 
         $invite = MenuItem::query()->create(['action_type' => 'invite', 'position' => 1]);

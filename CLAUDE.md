@@ -1,10 +1,10 @@
-# Yoda Bot — Standing Rules (read before any change)
+# YodBot — Standing Rules (read before any change)
 
-Yoda Bot is a Telegram bot management system — a production marketing system for
+YodBot is a Telegram bot management system — a production marketing system for
 100,000+ Telegram users. Source of truth: `docs/YODABOT-SPEC.md` (Spec v2, authoritative).
 Do **not** re-open settled decisions or re-audit the architecture; raise only genuine blockers.
 
-Every user-facing string is branded **Yoda Bot**.
+Every user-facing string is branded **YodBot**.
 
 ## Architectural principles (non-negotiable)
 

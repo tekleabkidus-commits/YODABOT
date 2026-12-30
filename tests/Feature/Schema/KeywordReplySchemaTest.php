@@ -22,11 +22,11 @@ it('stores optional buttons with per-language labels', function () {
         'buttons' => [[
             'kind' => 'url',
             'url' => 'https://example.test',
-            'label' => ['en' => 'Open Yoda Bot', 'am' => 'Yoda Bot ይክፈቱ'],
+            'label' => ['en' => 'Open YodBot', 'am' => 'YodBot ይክፈቱ'],
         ]],
     ]);
 
-    expect($reply->refresh()->buttons[0]['label']['am'])->toBe('Yoda Bot ይክፈቱ');
+    expect($reply->refresh()->buttons[0]['label']['am'])->toBe('YodBot ይክፈቱ');
 });
 
 it('cascades translations when a keyword reply is deleted', function () {

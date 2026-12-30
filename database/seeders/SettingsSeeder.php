@@ -27,7 +27,7 @@ class SettingsSeeder extends Seeder
             'rewards.require_channel' => true,
             'rewards.amount_etb' => 2,
             'rewards.denominations' => [50, 100, 500],
-            'rewards.redemption_brand' => 'Yoda Bot',
+            'rewards.redemption_brand' => 'YodBot',
             'rewards.sport_url' => null,
             'rewards.casino_url' => null,
             'rewards.support_url' => null,
@@ -41,7 +41,7 @@ class SettingsSeeder extends Seeder
             'rewards.menu_referral_label' => '🎁 Referral',
             'rewards.menu_support_label' => '💬 Support',
             'welcome.message' => [
-                'en' => "Welcome to Yoda Bot, {first_name}! ⚽\nUse the menu below to explore matches, promos and more.",
+                'en' => "Welcome to YodBot, {first_name}! ⚽\nUse the menu below to explore matches, promos and more.",
             ],
             'welcome.media_file_id' => null,
             'features' => [

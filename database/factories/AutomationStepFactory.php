@@ -30,7 +30,7 @@ class AutomationStepFactory extends Factory
             'buttons' => [[
                 'kind' => 'url',
                 'url' => 'https://example.test',
-                'label' => ['en' => 'Visit Yoda Bot', 'am' => 'Yoda Bot ይጎብኙ'],
+                'label' => ['en' => 'Visit YodBot', 'am' => 'YodBot ይጎብኙ'],
             ]],
         ]);
     }

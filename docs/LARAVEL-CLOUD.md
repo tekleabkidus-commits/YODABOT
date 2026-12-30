@@ -1,8 +1,8 @@
-# Deploy Yoda Bot on Laravel Cloud
+# Deploy YodBot on Laravel Cloud
 
 Connect this repository’s `main` branch to a new application. Use PHP 8.4 (at least 8.4.1), Node 22.12+ or 24, a dedicated PostgreSQL database, and a dedicated Redis-compatible Valkey instance. Configure an S3-compatible object storage bucket for bot images, especially when web and worker processes run on separate instances.
 
-Set `APP_NAME="Yoda Bot"`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` to the HTTPS application URL, and `SESSION_SECURE_COOKIE=true`. Keep the environment’s generated `APP_KEY` stable. Set `QUEUE_CONNECTION=redis`, `CACHE_STORE=redis`, `SESSION_DRIVER=redis`, `REDIS_CLIENT=predis`, `REDIS_QUEUE_RETRY_AFTER=660`, and `FILESYSTEM_DISK=s3`. Use the database, cache, and bucket connection variables supplied by your environment.
+Set `APP_NAME="YodBot"`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` to the HTTPS application URL, and `SESSION_SECURE_COOKIE=true`. Keep the environment’s generated `APP_KEY` stable. Set `QUEUE_CONNECTION=redis`, `CACHE_STORE=redis`, `SESSION_DRIVER=redis`, `REDIS_CLIENT=predis`, `REDIS_QUEUE_RETRY_AFTER=660`, and `FILESYSTEM_DISK=s3`. Use the database, cache, and bucket connection variables supplied by your environment.
 
 Use the locked Composer dependencies and build frontend assets with `npm ci && npm run build`. Set the deploy command to:
 

@@ -21,7 +21,7 @@ it('lets channel members straight through to the welcome', function () {
 
     expect($user->in_channel)->toBeTrue()
         ->and($user->channel_checked_at)->not->toBeNull()
-        ->and(fakeTelegram()->lastSentTo(5001)['params']['text'])->toContain('Welcome to Yoda Bot');
+        ->and(fakeTelegram()->lastSentTo(5001)['params']['text'])->toContain('Welcome to YodBot');
 });
 
 it('shows non-members the join gate with join and re-check buttons', function () {
@@ -58,7 +58,7 @@ it('passes the gate after joining via the re-check button', function () {
     $user = User::query()->where('tg_chat_id', 5001)->first();
 
     expect($user->in_channel)->toBeTrue()
-        ->and(fakeTelegram()->lastSentTo(5001)['params']['text'])->toContain('Welcome to Yoda Bot')
+        ->and(fakeTelegram()->lastSentTo(5001)['params']['text'])->toContain('Welcome to YodBot')
         ->and(fakeTelegram()->callsTo('answerCallbackQuery'))->toHaveCount(1);
 });
 

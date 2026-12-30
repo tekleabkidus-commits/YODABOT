@@ -27,7 +27,7 @@ it('preserves existing welcome copy and keeps the proposed second message disabl
     $user = User::factory()->inChannel()->create(['first_name' => 'Yoda']);
 
     $content = $service->content('welcome');
-    expect($content['text'])->toContain('Welcome to Yoda Bot, {first_name}!')
+    expect($content['text'])->toContain('Welcome to YodBot, {first_name}!')
         ->and($content['text'])->toContain('{referral_link}')
         ->and($service->enabled('referral_promo'))->toBeFalse();
 
@@ -36,13 +36,13 @@ it('preserves existing welcome copy and keeps the proposed second message disabl
     expect($result->successful())->toBeTrue()
         ->and(fakeTelegram()->sentTo($user->tg_chat_id))->toHaveCount(1)
         ->and(fakeTelegram()->lastSentTo($user->tg_chat_id)['params']['text'])
-        ->toContain('Welcome to Yoda Bot, Yoda!');
+        ->toContain('Welcome to YodBot, Yoda!');
 });
 
 it('sends independently edited welcome and a second referral promotion when enabled', function () {
     $user = User::factory()->inChannel()->create(['first_name' => 'Yoda']);
     $editor = app(BotMessageService::class);
-    $editor->set('welcome', ['text' => "እንኳን ደህና መጡ, {first_name}!\nWelcome to Yoda Bot.", 'media_file_id' => null]);
+    $editor->set('welcome', ['text' => "እንኳን ደህና መጡ, {first_name}!\nWelcome to YodBot.", 'media_file_id' => null]);
     $editor->set('referral_promo', ['text' => 'ጓደኞችዎን ይጋብዙ: {referral_link}', 'enabled' => true]);
 
     app(WelcomeService::class)->sendWelcome($user);

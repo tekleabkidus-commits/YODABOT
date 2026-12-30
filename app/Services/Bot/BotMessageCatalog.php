@@ -17,12 +17,12 @@ final class BotMessageCatalog
         return [
             'welcome' => [
                 'group' => 'Welcome', 'title' => 'Welcome', 'description' => 'After someone presses Start or joins your channel.',
-                'text' => "Welcome to Yoda Bot, {first_name}! ⚽\nUse the menu below to explore matches, promos and more.",
+                'text' => "Welcome to YodBot, {first_name}! ⚽\nUse the menu below to explore matches, promos and more.",
                 'tokens' => ['first_name', 'referral_link'],
             ],
             'referral_promo' => [
                 'group' => 'Welcome', 'title' => 'Invite reminder', 'description' => 'Right after the welcome, if you switch it on.',
-                'text' => "🎁 Invite friends to Yoda Bot!\nYour personal referral link: {referral_link}",
+                'text' => "🎁 Invite friends to YodBot!\nYour personal referral link: {referral_link}",
                 'tokens' => ['first_name', 'referral_link', 'reward_amount'], 'optional' => true,
             ],
             'join_gate' => [
@@ -31,7 +31,7 @@ final class BotMessageCatalog
             ],
             'main_menu' => [
                 'group' => 'Welcome', 'title' => 'Main menu', 'description' => 'When someone opens the menu again.',
-                'text' => 'Welcome to Yoda Bot. Choose a service:', 'tokens' => ['first_name'],
+                'text' => 'Welcome to YodBot. Choose a service:', 'tokens' => ['first_name'],
             ],
             'referral_overview' => [
                 'group' => 'Invite friends', 'title' => 'Invite overview',

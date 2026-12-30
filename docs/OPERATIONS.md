@@ -1,4 +1,4 @@
-# Yoda Bot — Operations Runbook (spec §18)
+# YodBot — Operations Runbook (spec §18)
 
 Audience: whoever operates the production deployment. Marketers never need this file.
 

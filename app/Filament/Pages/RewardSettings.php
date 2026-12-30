@@ -53,7 +53,7 @@ class RewardSettings extends Page
             'reward_etb' => $settings->get('rewards.amount_etb', 2),
             'daily_cap' => $settings->get('rewards.daily_referral_cap', RewardService::DEFAULT_DAILY_REFERRAL_CAP),
             'denominations' => (array) $settings->get('rewards.denominations', RewardService::DENOMINATIONS),
-            'brand' => $settings->get('rewards.redemption_brand', 'Yoda Bot'),
+            'brand' => $settings->get('rewards.redemption_brand', 'YodBot'),
         ]);
     }
 

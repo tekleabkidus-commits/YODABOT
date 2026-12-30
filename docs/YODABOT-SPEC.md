@@ -1,8 +1,8 @@
-# Yoda Bot — Telegram Bot Management System
+# YodBot — Telegram Bot Management System
 ## Detailed System Documentation (Spec v2 — authoritative)
 
-**Internal project name:** Yoda Bot (repo `~/projects/yodabot`)
-**User-facing brand:** Yoda Bot — all bot-visible names, welcome text, and links present as Yoda Bot (site: your website).
+**Internal project name:** YodBot (repo `~/projects/yodabot`)
+**User-facing brand:** YodBot — all bot-visible names, welcome text, and links present as YodBot (site: your website).
 **Status of this document:** This spec supersedes the earlier 14-table planning spec. The architectural audit has already been performed; its corrections (automation user state, failure log, message history, settings, poll correlation, click redirect, attribution rules) are baked in below. Do **not** redo a full audit — flag only genuine blockers.
 
 ---
@@ -11,11 +11,11 @@
 
 A standalone Laravel application containing:
 
-1. The official **Yoda Bot** Telegram bot (webhook mode) — menus, force channel join, keyword auto-replies, EN/AM bilingual.
+1. The official **YodBot** Telegram bot (webhook mode) — menus, force channel join, keyword auto-replies, EN/AM bilingual.
 2. A **Filament admin panel** for the marketing team — menu builder, broadcast center, automations, tracking links, users, analytics — operable by non-technical marketers with zero code deploys.
 3. A **queue-based sending engine** safe at 100,000+ users, designed so scaling well beyond that does not require a rewrite.
 
-**Standalone means standalone:** no sportsbook backend integration, no referral-platform integration, no Yoda Bot account integration, no dependency on any other Yoda Bot application. BotFather is used once (create bot, name, photo); everything else lives here.
+**Standalone means standalone:** no sportsbook backend integration, no referral-platform integration, no YodBot account integration, no dependency on any other YodBot application. BotFather is used once (create bot, name, photo); everything else lives here.
 
 ---
 
@@ -52,7 +52,7 @@ A standalone Laravel application containing:
 3. **Recurring broadcasts** are `broadcasts` rows with a `recurrence` definition, executed by the shared scheduler service. The automation engine's triggers are `user_joined` and `inactive` only; recurring campaigns do NOT create automation records.
 4. **`delay_hours` semantics:** delay since the **previous step** (step 0 relative to trigger time). Documented and tested.
 5. **Attribution is first-touch and immutable.** `source` set only if empty; `referred_by_user_id` set only if empty, must reference an existing *different* user (self-referral blocked); a later `/start` never rewrites either.
-6. **Click tracking is local.** `https://<app-domain>/r/{code}` increments the tracking link's click counter and 302-redirects to `t.me/<bot>?start=<code>`. No dependency on the external Yoda Bot URL shortener (it can optionally sit in front later). No user identification during the anonymous pre-Telegram click.
+6. **Click tracking is local.** `https://<app-domain>/r/{code}` increments the tracking link's click counter and 302-redirects to `t.me/<bot>?start=<code>`. No dependency on the external YodBot URL shortener (it can optionally sit in front later). No user identification during the anonymous pre-Telegram click.
 7. **Secrets live in env/infrastructure only.** Bot token, webhook secret, encryption keys never appear in the admin UI, database, logs, or audit metadata. Settings screen shows "Telegram Bot: Connected ✓" only.
 8. **Match promo card = Option A:** admin-uploaded image + structured, consistently formatted Telegram caption (teams, kickoff shown in Addis time, odds, CTA button). No server-side image generation.
 9. **Keyword match priority:** exact match → longest `contains` match → lowest position. Input normalized (case, trim, Unicode NFC; Amharic-safe). Deterministic always.
@@ -68,7 +68,7 @@ A standalone Laravel application containing:
 
 ### 5.1 Bot core
 - `/start`: create-or-update user (tg_chat_id unique; refresh first_name/username/language if changed), parse payload (Principle 2), apply attribution (Decision 5), fire `UserJoined` event for automations (new users only), check channel membership, then welcome + main menu or the join gate.
-- **Force channel join:** non-members of the Yoda Bot channel see per-language text + "Join channel" (URL button) + "I've joined ✅" (callback that re-checks). Membership handled by `TelegramMembershipService`: normalizes Telegram member states, updates `users.in_channel` + `channel_checked_at`, degrades gracefully on Telegram errors (fail-open with logged warning rather than locking all users out). Membership older than a configurable TTL is re-checked on next interaction. Setup docs must state the bot needs admin rights in the channel for reliable `getChatMember`.
+- **Force channel join:** non-members of the YodBot channel see per-language text + "Join channel" (URL button) + "I've joined ✅" (callback that re-checks). Membership handled by `TelegramMembershipService`: normalizes Telegram member states, updates `users.in_channel` + `channel_checked_at`, degrades gracefully on Telegram errors (fail-open with logged warning rather than locking all users out). Membership older than a configurable TTL is re-checked on next interaction. Setup docs must state the bot needs admin rights in the channel for reliable `getChatMember`.
 - Menus render as inline keyboards in the user's language (Decision 12), Back button auto-added on submenus.
 - `last_active_at` updated on every inbound interaction.
 - **Keyword auto-replies** per Decision 9; per-language reply text, optional media + buttons; active flag.
@@ -245,7 +245,7 @@ Structured logging (secret-free) for: webhook errors, Telegram API failures, bro
 ## 16. Environment variables (`.env.example`)
 
 ```
-APP_NAME=Yoda Bot
+APP_NAME=YodBot
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=
@@ -268,7 +268,7 @@ Channel ID/URL, Web App URL, test recipients, welcome content = DB settings (adm
 
 ## 17. Telegram & channel setup (document in README)
 
-BotFather: create bot → token → set name/photo/description. Channel: add bot as **admin** of the Yoda Bot channel (required for reliable membership checks) → capture channel ID. Webhook: `setWebhook` with secret token + required `allowed_updates` (message, callback_query, poll, poll_answer); verification via `getWebhookInfo`; local dev via tunnel (e.g., `cloudflared`/`ngrok`).
+BotFather: create bot → token → set name/photo/description. Channel: add bot as **admin** of the YodBot channel (required for reliable membership checks) → capture channel ID. Webhook: `setWebhook` with secret token + required `allowed_updates` (message, callback_query, poll, poll_answer); verification via `getWebhookInfo`; local dev via tunnel (e.g., `cloudflared`/`ngrok`).
 
 ## 18. Operations runbook (document in `docs/OPERATIONS.md`)
 
@@ -289,4 +289,4 @@ Broadcast stuck/recovery · retrying failed queues · cancelling a broadcast · 
 
 ---
 
-*Spec v2 · 2026-08-17 · Internal name Yoda Bot, public brand Yoda Bot · Supersedes the 14-table planning spec · Audit corrections incorporated — build from this document.*
+*Spec v2 · 2026-08-17 · Internal name YodBot, public brand YodBot · Supersedes the 14-table planning spec · Audit corrections incorporated — build from this document.*

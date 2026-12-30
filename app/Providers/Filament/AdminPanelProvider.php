@@ -41,7 +41,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->profile()
             ->multiFactorAuthentication(config('auth.admin_mfa') ? [AppAuthentication::make()] : [], isRequired: (bool) config('auth.admin_mfa'))
-            ->brandName('Yoda Bot')
+            ->brandName('YodBot')
             ->brandLogo(fn () => view('filament.brand'))
             ->homeUrl(fn () => Home::getUrl())
             ->colors(['primary' => Color::hex('#0b7a4d'), 'gray' => Color::hex('#66726b')])

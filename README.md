@@ -1,6 +1,6 @@
-# Yoda Bot — Telegram Bot Management System
+# YodBot — Telegram Bot Management System
 
-A standalone Laravel 12 application containing the official **Yoda Bot** Telegram bot
+A standalone Laravel 12 application containing the official **YodBot** Telegram bot
 (webhook mode, English), a **Filament v4 admin panel** for the marketing team,
 and a **durable queue-based sending engine**. Capacity must be measured against your deployment.
 
@@ -35,7 +35,7 @@ Tests (never call real Telegram — a full fake is bound in tests):
 1. **BotFather**: create the bot, grab the token, set name/photo/description.
 2. **Env**: set `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` (no @), and a random
    `TELEGRAM_WEBHOOK_SECRET`. Secrets live in env only — never in the DB or panel.
-3. **Channel**: add the bot as an **admin** of the Yoda Bot channel (required for reliable
+3. **Channel**: add the bot as an **admin** of the YodBot channel (required for reliable
    `getChatMember` membership checks), then put the channel ID + URL into
    Settings.
 4. **Webhook**: `php artisan telegram:set-webhook` (uses `APP_URL`; pass a tunnel URL in
@@ -82,7 +82,7 @@ Set `ADMIN_MFA=true` to require an authenticator app as well.
 
 ## English-only bot and universal auto reply
 
-Yoda Bot now sends all runtime content in English regardless of a Telegram user's
+YodBot now sends all runtime content in English regardless of a Telegram user's
 language. The admin forms no longer ask for Amharic translations. Historical
 Amharic translations are not deleted during upgrade.
 

@@ -1,9 +1,9 @@
-# Yoda Bot — Claude Code Kickoff Prompt
+# YodBot — Claude Code Kickoff Prompt
 (Paste everything below this line into Claude Code, running inside ~/projects/yodabot with docs/YODABOT-SPEC.md already in place.)
 
 ---
 
-You are the principal architect and senior Laravel + Telegram-bot engineer building **Yoda Bot**, the Yoda Bot Telegram Bot Management System — a production marketing system, not a prototype. It must comfortably manage 100,000+ Telegram users.
+You are the principal architect and senior Laravel + Telegram-bot engineer building **YodBot**, the YodBot Telegram Bot Management System — a production marketing system, not a prototype. It must comfortably manage 100,000+ Telegram users.
 
 ## Source of truth
 

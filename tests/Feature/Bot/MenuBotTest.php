@@ -22,12 +22,12 @@ function menuItem(array $attrs = [], string $label = 'Item', ?string $replyText 
 }
 
 it('sends the translated reply for a reply action', function () {
-    $item = menuItem(label: 'About us', replyText: 'Yoda Bot — Ethiopia’s home of sport.');
+    $item = menuItem(label: 'About us', replyText: 'YodBot — Ethiopia’s home of sport.');
 
     postWebhook(telegramCallbackUpdate(6001, "menu:{$item->id}"));
 
     expect(fakeTelegram()->lastSentTo(6001)['params']['text'])
-        ->toBe('Yoda Bot — Ethiopia’s home of sport.')
+        ->toBe('YodBot — Ethiopia’s home of sport.')
         ->and(fakeTelegram()->callsTo('answerCallbackQuery'))->toHaveCount(1);
 });
 

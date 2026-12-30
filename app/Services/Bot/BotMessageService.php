@@ -70,7 +70,7 @@ final class BotMessageService
             'first_name' => (string) ($user->first_name ?: 'Friend'),
             'referral_link' => $referralLink,
             'reward_amount' => (string) (int) $this->settings->get('rewards.amount_etb', 2),
-            'brand' => (string) $this->settings->get('rewards.redemption_brand', 'Yoda Bot'),
+            'brand' => (string) $this->settings->get('rewards.redemption_brand', 'YodBot'),
         ], array_map(fn ($v) => is_scalar($v) ? (string) $v : '', $extra));
     }
 
